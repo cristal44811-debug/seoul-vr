@@ -373,7 +373,7 @@ function show(){
     $('#ko').textContent=nd.ko;$('#en').textContent=nd.en||'';$('#next').hidden=false;
     const w=!state.rep&&nd.word;$('#word').hidden=!w;if(w){$('#word').textContent=`새 단어: ${w[0]} = ${w[1]}`;if(!state.words.some(x=>x[0]===w[0]))state.words.push(w)}
     speak(nd.ko);speakUntil=performance.now()/1000+Math.min(6,1+nd.ko.length*.09);
-    if(nd.photo&&!state.rep){syPose='photo';photoPending=3}else if(syPose==='photo'&&!nd.photo)syPose='talk';
+    if(nd.photo&&!state.rep){syPose='photo';photoPending=50;sy.g.position.set(-42.8,0,-30);sy.g.rotation.y=Math.PI/2}else if(syPose==='photo'&&!nd.photo)syPose='talk';
   }
   drawPanel();
 }
