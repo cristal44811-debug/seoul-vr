@@ -166,7 +166,7 @@ const camera=new THREE.PerspectiveCamera(70,1,.05,700);
 const rig=new THREE.Group();rig.add(camera);camera.position.y=1.6;scene.add(rig);
 rig.position.set(0,0,42);
 
-scene.add(new THREE.HemisphereLight(0xd8ecff,0xb9a98f,.85));
+scene.add(new THREE.HemisphereLight(0xd8ecff,0x8f826c,.75));
 const sun=new THREE.DirectionalLight(0xfff1dc,.75);sun.position.set(40,80,60);scene.add(sun);
 
 const mats={};
@@ -177,7 +177,7 @@ function box(w,h,d,c,x,y,z,par){const m=new THREE.Mesh(BOX,typeof c==='number'?m
 function cyl(r,h,c,x,y,z,par,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||10),mat(c));m.position.set(x,y,z);(par||scene).add(m);return m}
 function hip(w,d,h,c){const a=w/2,b=d/2,r=Math.max(0,a-b*.9);const P=[[-a,0,b],[a,0,b],[a,0,-b],[-a,0,-b],[-r,h,0],[r,h,0]];const F=[[0,1,5],[0,5,4],[2,3,4],[2,4,5],[1,2,5],[3,0,4]];const v=[];for(const f of F)for(const i of f)v.push(...P[i]);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}))}
 
-const STONE=0xd6cdbd,GRANITE=0xc9bfae,RED=0xb8322a,DEEP=0x8d2b22,GREEN=0x2f8f6a,BLUE=0x3c6fa0,ROOF=0x4a505c,WALL=0xa0533e,WOOD=0x7a4a30;
+const STONE=0xd6cdbd,GRANITE=0xa89e8c,RED=0xb8322a,DEEP=0x8d2b22,GREEN=0x2f8f6a,BLUE=0x3c6fa0,ROOF=0x4a505c,WALL=0xa0533e,WOOD=0x7a4a30;
 const solids=[];
 const solid=(x0,x1,z0,z1)=>solids.push([Math.min(x0,x1),Math.max(x0,x1),Math.min(z0,z1),Math.max(z0,z1)]);
 const BOUND=[-92,62,-80,48];
@@ -188,7 +188,7 @@ const BOUND=[-92,62,-80,48];
 // 땅
 {const g=new THREE.Mesh(new THREE.PlaneGeometry(900,900),mat(GRANITE));g.rotation.x=-Math.PI/2;scene.add(g);
  const grass=new THREE.Mesh(new THREE.PlaneGeometry(56,80),mat(0x86a05f));grass.rotation.x=-Math.PI/2;grass.position.set(-64,.01,-40);scene.add(grass);
- box(4,.08,44,0xe0d8c9,0,.04,26);box(4,.08,38,0xe0d8c9,0,.04,-19)}
+ box(4,.08,44,0xc2b8a5,0,.04,26);box(4,.08,38,0xc2b8a5,0,.04,-19)}
 
 // 북악산
 [[-150,-260,95,80,0x6e8f69],[-40,-300,120,110,0x7f9c78],[90,-270,100,85,0x6e8f69],[200,-240,80,60,0x8aa684],[-260,-230,90,55,0x8aa684]].forEach(([x,z,r,h,c])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,9),mat(c));m.position.set(x,h/2-2,z);scene.add(m)});
@@ -274,6 +274,7 @@ function person(o){
   S(.115,SKIN,0,0,0,head);
   const cap=new THREE.Mesh(new THREE.SphereGeometry(.123,18,12,0,Math.PI*2,0,Math.PI*.55),mat(o.hair||HAIR));cap.position.set(0,.012,-.012);head.add(cap);
   box(.2,.05,.06,o.hair||HAIR,0,.075,.085,head).rotation.x=.4;
+  if(o.long)for(const s of[-1,1]){box(.05,.26,.09,o.hair||HAIR,s*.112,-.06,-.01,head);box(.04,.2,.05,o.hair||HAIR,s*.1,-.2,-.05,head)}
   for(const s of[-1,1]){S(.014,0x241a1a,s*.04,.0,.105,head);S(.022,0xf59a9a,s*.065,-.035,.093,head,1,.5,.3)}
   box(.03,.008,.01,0xc0404a,0,-.055,.108,head);
   if(o.long){for(let i=0;i<7;i++)S(.045-i*.003,o.hair||HAIR,0,-.03-i*.07,-.11-i*.004,head);if(o.ribbon)box(.07,.09,.02,o.ribbon,0,-.53,-.135,head)}
